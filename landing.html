@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Career Guidance</title>
+    <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+<button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+    🌙
+</button>
+
+<!-- TOP: Carousel Section -->
+<div class="top-section">
+    
+
+    <div class="carousel">
+        <div class="slide active" style="background-image: url('/static/slide1.jpg');"></div>
+        <div class="slide" style="background-image: url('/static/slide2.jpg');"></div>
+        <div class="slide" style="background-image: url('/static/slide3.jpg');"></div>
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+    <h1>AI Career Guidance</h1>
+    <p>FlowLearn – Visualize Your Career Path with AI</p>
+
+    <a href="{{ url_for('login') }}" class="btn">Get Started</a>
+</div>
+
+        <div class="hero-tags">
+    <span>🎯 Personalized Career Paths</span>
+    <span>📊 Skill Gap Analysis</span>
+    <span>🤖 AI Recommendations</span>
+</div>
+
+
+
+        <button class="nav prev">&#10094;</button>
+        <button class="nav next">&#10095;</button>
+    </div>
+
+</div>
+
+<!-- BOTTOM: About Section -->
+<div class="bottom-section">
+    <h2>Why Choose AI Career Guidance?</h2>
+
+    <div class="cards">
+        <div class="card">🎓 Analyze your academic strengths</div>
+        <div class="card">📈 Discover in-demand careers</div>
+        <div class="card">🛣 Get a clear learning roadmap</div>
+    </div>
+
+    <a href="https://www.linkedin.com/in/gopinath-s-501919326/"
+       target="_blank"
+       class="insta-link">
+        Follow us on LinkedIn
+    </a>
+</div>
+
+<script>
+    let slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[i].classList.add('active');
+    }
+
+    document.querySelector('.next').onclick = () => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    };
+
+    document.querySelector('.prev').onclick = () => {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+    };
+
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    }, 5000);
+</script>
+<script>
+const toggle = document.getElementById("themeToggle");
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    toggle.textContent = "☀️";
+}
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        toggle.textContent = "☀️";
+        localStorage.setItem("theme", "dark");
+    } else {
+        toggle.textContent = "🌙";
+        localStorage.setItem("theme", "light");
+    }
+});
+</script>
+</body>
+</html>
